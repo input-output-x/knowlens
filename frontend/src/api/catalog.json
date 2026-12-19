@@ -1,0 +1,753 @@
+[
+  {
+    "keys": [
+      "三省",
+      "六部",
+      "唐代",
+      "tang"
+    ],
+    "graph": {
+      "schemaVersion": "1.0",
+      "title": "唐代三省六部制",
+      "description": "中央行政中的决策、审议与执行",
+      "diagramType": "hierarchy",
+      "nodes": [
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n0",
+          "label": "皇帝",
+          "type": "role",
+          "description": "裁定重大政务，发布诏令。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n1",
+          "label": "中书省",
+          "type": "organization",
+          "description": "参与决策，起草诏令。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n2",
+          "label": "门下省",
+          "type": "organization",
+          "description": "审议诏令，可以封驳。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n3",
+          "label": "尚书省",
+          "type": "organization",
+          "description": "统辖六部，负责政令执行。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n4",
+          "label": "吏部",
+          "type": "organization",
+          "description": "官员选授与考核",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n5",
+          "label": "户部",
+          "type": "organization",
+          "description": "户籍、土地与赋税",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n6",
+          "label": "礼部",
+          "type": "organization",
+          "description": "礼仪与科举",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n7",
+          "label": "兵部",
+          "type": "organization",
+          "description": "武官选授与军政",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n8",
+          "label": "刑部",
+          "type": "organization",
+          "description": "刑律与司法行政",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n9",
+          "label": "工部",
+          "type": "organization",
+          "description": "工程与营造",
+          "expandable": true,
+          "position": null
+        }
+      ],
+      "edges": [
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e1",
+          "source": "n0",
+          "target": "n1",
+          "label": "统辖",
+          "type": "authority"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e2",
+          "source": "n0",
+          "target": "n2",
+          "label": "统辖",
+          "type": "authority"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e3",
+          "source": "n0",
+          "target": "n3",
+          "label": "统辖",
+          "type": "authority"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e4",
+          "source": "n3",
+          "target": "n4",
+          "label": "统辖",
+          "type": "authority"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e5",
+          "source": "n3",
+          "target": "n5",
+          "label": "统辖",
+          "type": "authority"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e6",
+          "source": "n3",
+          "target": "n6",
+          "label": "统辖",
+          "type": "authority"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e7",
+          "source": "n3",
+          "target": "n7",
+          "label": "统辖",
+          "type": "authority"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e8",
+          "source": "n3",
+          "target": "n8",
+          "label": "统辖",
+          "type": "authority"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e9",
+          "source": "n3",
+          "target": "n9",
+          "label": "统辖",
+          "type": "authority"
+        }
+      ],
+      "sources": [],
+      "verificationStatus": "unverified",
+      "suggestedQuestions": [
+        "中书省有什么作用？"
+      ],
+      "extensions": {}
+    }
+  },
+  {
+    "keys": [
+      "皇权",
+      "相权",
+      "imperial"
+    ],
+    "graph": {
+      "schemaVersion": "1.0",
+      "title": "皇权与相权的演变",
+      "description": "从秦汉至明清的制度变迁",
+      "diagramType": "timeline",
+      "nodes": [
+        {
+          "sourceIds": [],
+          "timeRange": "秦汉",
+          "uncertain": false,
+          "id": "n0",
+          "label": "秦汉",
+          "type": "era",
+          "description": "丞相辅佐皇帝处理政务。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": "隋唐",
+          "uncertain": false,
+          "id": "n1",
+          "label": "隋唐",
+          "type": "era",
+          "description": "三省分担决策、审议和执行。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": "宋代",
+          "uncertain": false,
+          "id": "n2",
+          "label": "宋代",
+          "type": "era",
+          "description": "中书门下与枢密院分掌政务和军务。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": "明代",
+          "uncertain": false,
+          "id": "n3",
+          "label": "明代",
+          "type": "era",
+          "description": "废除丞相，内阁参与机务。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": "清代",
+          "uncertain": false,
+          "id": "n4",
+          "label": "清代",
+          "type": "era",
+          "description": "军机处协助皇帝办理军政要务。",
+          "expandable": true,
+          "position": null
+        }
+      ],
+      "edges": [
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e1",
+          "source": "n0",
+          "target": "n1",
+          "label": "之后",
+          "type": "temporal"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e2",
+          "source": "n1",
+          "target": "n2",
+          "label": "之后",
+          "type": "temporal"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e3",
+          "source": "n2",
+          "target": "n3",
+          "label": "之后",
+          "type": "temporal"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e4",
+          "source": "n3",
+          "target": "n4",
+          "label": "之后",
+          "type": "temporal"
+        }
+      ],
+      "sources": [],
+      "verificationStatus": "unverified",
+      "suggestedQuestions": [
+        "隋唐有什么作用？"
+      ],
+      "extensions": {}
+    }
+  },
+  {
+    "keys": [
+      "美联储",
+      "联邦储备",
+      "federal reserve"
+    ],
+    "graph": {
+      "schemaVersion": "1.0",
+      "title": "美联储的组织架构",
+      "description": "美国中央银行系统中的机构与政策职责",
+      "diagramType": "relation",
+      "nodes": [
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n0",
+          "label": "联邦储备系统",
+          "type": "organization",
+          "description": "美国的中央银行体系。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n1",
+          "label": "理事会",
+          "type": "organization",
+          "description": "监督储备银行并参与货币政策制定。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n2",
+          "label": "储备银行",
+          "type": "organization",
+          "description": "十二家地区储备银行承担地区性职责。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n3",
+          "label": "公开市场委员会",
+          "type": "organization",
+          "description": "负责决定公开市场操作的政策方向。",
+          "expandable": true,
+          "position": null
+        }
+      ],
+      "edges": [
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e1",
+          "source": "n0",
+          "target": "n1",
+          "label": "包含",
+          "type": "containment"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e2",
+          "source": "n0",
+          "target": "n2",
+          "label": "包含",
+          "type": "containment"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e3",
+          "source": "n0",
+          "target": "n3",
+          "label": "包含",
+          "type": "containment"
+        }
+      ],
+      "sources": [],
+      "verificationStatus": "unverified",
+      "suggestedQuestions": [
+        "理事会有什么作用？"
+      ],
+      "extensions": {}
+    }
+  },
+  {
+    "keys": [
+      "transformer",
+      "注意力"
+    ],
+    "graph": {
+      "schemaVersion": "1.0",
+      "title": "Transformer 的运行原理",
+      "description": "以编码器为例理解信息如何流动",
+      "diagramType": "relation",
+      "nodes": [
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n0",
+          "label": "输入词元",
+          "type": "concept",
+          "description": "将文本切分成模型词表中的单位。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n1",
+          "label": "嵌入与位置编码",
+          "type": "concept",
+          "description": "将词元和位置信息转换为向量表示。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n2",
+          "label": "自注意力",
+          "type": "concept",
+          "description": "按上下文相关性加权聚合各位置的信息。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n3",
+          "label": "前馈网络",
+          "type": "concept",
+          "description": "逐位置对表示做非线性变换。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n4",
+          "label": "上下文表示",
+          "type": "concept",
+          "description": "每个位置都编码了上下文信息。",
+          "expandable": true,
+          "position": null
+        }
+      ],
+      "edges": [
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e1",
+          "source": "n0",
+          "target": "n1",
+          "label": "传递至",
+          "type": "workflow"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e2",
+          "source": "n1",
+          "target": "n2",
+          "label": "传递至",
+          "type": "workflow"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e3",
+          "source": "n2",
+          "target": "n3",
+          "label": "传递至",
+          "type": "workflow"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e4",
+          "source": "n3",
+          "target": "n4",
+          "label": "传递至",
+          "type": "workflow"
+        }
+      ],
+      "sources": [],
+      "verificationStatus": "unverified",
+      "suggestedQuestions": [
+        "嵌入与位置编码有什么作用？"
+      ],
+      "extensions": {}
+    }
+  },
+  {
+    "keys": [
+      "公司",
+      "股权",
+      "ownership"
+    ],
+    "graph": {
+      "schemaVersion": "1.0",
+      "title": "公司的股权结构",
+      "description": "用一个虚构的持股案例理解股权分配",
+      "diagramType": "hierarchy",
+      "nodes": [
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n0",
+          "label": "示例公司",
+          "type": "role",
+          "description": "本案例假设公司只有一类普通股。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n1",
+          "label": "创始团队",
+          "type": "role",
+          "description": "假设合计持有 60% 股份。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n2",
+          "label": "投资机构",
+          "type": "role",
+          "description": "假设持有 30% 股份。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n3",
+          "label": "员工持股平台",
+          "type": "role",
+          "description": "假设持有 10% 股份。",
+          "expandable": true,
+          "position": null
+        }
+      ],
+      "edges": [
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e1",
+          "source": "n1",
+          "target": "n0",
+          "label": "持股",
+          "type": "ownership"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e2",
+          "source": "n2",
+          "target": "n0",
+          "label": "持股",
+          "type": "ownership"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e3",
+          "source": "n3",
+          "target": "n0",
+          "label": "持股",
+          "type": "ownership"
+        }
+      ],
+      "sources": [],
+      "verificationStatus": "unverified",
+      "suggestedQuestions": [
+        "创始团队有什么作用？"
+      ],
+      "extensions": {}
+    }
+  },
+  {
+    "keys": [
+      "哲学",
+      "知识论",
+      "philosophy",
+      "what is knowledge"
+    ],
+    "graph": {
+      "schemaVersion": "1.0",
+      "title": "哲学中的知识论",
+      "description": "认识知识、信念与证成",
+      "diagramType": "relation",
+      "nodes": [
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n0",
+          "label": "知识论",
+          "type": "concept",
+          "description": "研究知识的性质、来源与界限。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n1",
+          "label": "信念",
+          "type": "concept",
+          "description": "主体对命题所持的态度。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n2",
+          "label": "证成",
+          "type": "concept",
+          "description": "支持信念的理由或根据。",
+          "expandable": true,
+          "position": null
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "n3",
+          "label": "真理",
+          "type": "concept",
+          "description": "讨论命题为真的条件。",
+          "expandable": true,
+          "position": null
+        }
+      ],
+      "edges": [
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e1",
+          "source": "n0",
+          "target": "n1",
+          "label": "相关",
+          "type": "association"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e2",
+          "source": "n0",
+          "target": "n2",
+          "label": "相关",
+          "type": "association"
+        },
+        {
+          "sourceIds": [],
+          "timeRange": null,
+          "uncertain": false,
+          "id": "e3",
+          "source": "n0",
+          "target": "n3",
+          "label": "相关",
+          "type": "association"
+        }
+      ],
+      "sources": [],
+      "verificationStatus": "unverified",
+      "suggestedQuestions": [
+        "信念有什么作用？"
+      ],
+      "extensions": {}
+    }
+  }
+]

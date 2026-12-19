@@ -3,6 +3,10 @@ export async function api<T>(
   method = "GET",
   body?: unknown,
 ): Promise<T> {
+  if (import.meta.env.VITE_PUBLIC_DEMO === "true") {
+    const { demo } = await import("./demo");
+    return demo(path, method, body as Parameters<typeof demo>[2]) as T;
+  }
   const r = await fetch("/api/v1/" + path, {
     method,
     headers: { "Content-Type": "application/json" },
