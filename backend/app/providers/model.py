@@ -21,6 +21,14 @@ async def complete(system, payload):
             r=await client.post(os.getenv("AI_BASE_URL","https://api.openai.com/v1").rstrip("/")+"/chat/completions",headers={"Authorization":"Bearer "+os.environ["AI_API_KEY"]},json={"max_tokens":4096,"model":os.getenv("AI_MODEL","gpt-4o-mini"),"messages":[{"role":"system","content":system},{"role":"user","content":payload}]})
             r.raise_for_status()
             return r.json()["choices"][0]["message"]["content"]
+    except httpx.HTTPStatusError as exc:
+        if exc.response.status_code == 402:
+            raise HTTPException(503,"模型服务账户额度不足，请联系站点管理员。")
+        if exc.response.status_code in (401,403):
+            raise HTTPException(502,"模型服务拒绝了服务端凭据。")
+        if exc.response.status_code == 429:
+            raise HTTPException(429,"模型服务繁忙，请稍后重试。")
+        raise HTTPException(502,"模型服务返回错误，请稍后重试。")
     except (httpx.HTTPError,KeyError,ValueError,IndexError):
         raise HTTPException(502,"Model service failed")
 
