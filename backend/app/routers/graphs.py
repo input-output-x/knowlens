@@ -42,12 +42,29 @@ async def generate(q:Query,db=Depends(session)):
     if mode=="mock": graph=Graph.model_validate(mock_graph(q.question))
     elif mode=="live":
         docs=await retrieve(q.question)
-        raw=await complete(GRAPH_TASK+json.dumps(Graph.model_json_schema()),json.dumps({"question":q.question,"documents":docs},ensure_ascii=False))
-        try:
-            data=json.loads(raw.strip().removeprefix("```json").removesuffix("```").strip())
-            data.update(sources=docs,verificationStatus="unverified")
-            graph=Graph.model_validate(data)
-        except (ValueError,AttributeError): raise HTTPException(502,"Invalid model graph")
+        prompt = GRAPH_TASK + " Produce a compact graph of up to 10 nodes and 14 edges. Use the exact English keys and enum values from the schema, including edge types. Use short descriptions. " + json.dumps(Graph.model_json_schema())
+        request = {"question": q.question, "documents": docs}
+        for attempt in range(2):
+            raw = await complete(prompt, json.dumps(request, ensure_ascii=False), graph_json=True)
+            try:
+                if not isinstance(raw, str):
+                    raise ValueError("Missing JSON content")
+                data = json.loads(raw.strip().removeprefix("```json").removesuffix("```").strip())
+                if not isinstance(data, dict):
+                    raise ValueError("Expected one JSON object")
+                data.setdefault("schemaVersion", "1.0")
+                data.update(sources=docs, verificationStatus="unverified")
+                graph = Graph.model_validate(data)
+                break
+            except (ValidationError, ValueError) as error:
+                if attempt:
+                    raise HTTPException(502, "模型返回的图谱未通过格式校验，请重新生成。")
+                request["correction"] = (
+                    [{"field": e["loc"], "issue": e["msg"]} for e in error.errors()[:12]]
+                    if isinstance(error, ValidationError) else str(error)
+                )
+                request["instruction"] = "Generate the full graph again, correcting the reported errors."
+
     else: raise HTTPException(503,"Invalid AI_MODE")
     row=Record(id=str(uuid4()),question=q.question,mode=mode,created=datetime.now(timezone.utc).isoformat(),graph=graph.model_dump(mode="json"))
     if "visitor" in db.info: db.add(Owner(id=row.id,visitor=db.info["visitor"]))

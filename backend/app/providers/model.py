@@ -6,7 +6,7 @@ import httpx
 recent_calls: deque[float] = deque()
 from fastapi import HTTPException
 
-async def complete(system, payload):
+async def complete(system, payload, *, graph_json=False):
     if not os.getenv("AI_API_KEY"):
         raise HTTPException(503,"AI_API_KEY missing")
     if os.getenv("PUBLIC_ORIGIN"):
@@ -17,8 +17,11 @@ async def complete(system, payload):
             raise HTTPException(429,"每小时体验额度已用完，请稍后再试")
         recent_calls.append(now)
     try:
+        options = {}
+        if graph_json and os.getenv("AI_BASE_URL", "").rstrip("/") in {"https://api.deepseek.com", "https://api.deepseek.com/v1"}:
+            options = {"response_format":{"type":"json_object"}, "thinking":{"type":"disabled"}}
         async with httpx.AsyncClient(timeout=90) as client:
-            r=await client.post(os.getenv("AI_BASE_URL","https://api.openai.com/v1").rstrip("/")+"/chat/completions",headers={"Authorization":"Bearer "+os.environ["AI_API_KEY"]},json={"max_tokens":4096,"model":os.getenv("AI_MODEL","gpt-4o-mini"),"messages":[{"role":"system","content":system},{"role":"user","content":payload}]})
+            r=await client.post(os.getenv("AI_BASE_URL","https://api.openai.com/v1").rstrip("/")+"/chat/completions",headers={"Authorization":"Bearer "+os.environ["AI_API_KEY"]},json={**options,"max_tokens":4096,"model":os.getenv("AI_MODEL","gpt-4o-mini"),"messages":[{"role":"system","content":system},{"role":"user","content":payload}]})
             r.raise_for_status()
             return r.json()["choices"][0]["message"]["content"]
     except httpx.HTTPStatusError as exc:

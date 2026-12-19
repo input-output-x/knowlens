@@ -35,3 +35,18 @@ def test_live_invalid_model(client,monkeypatch):
     monkeypatch.setattr(graphs,"retrieve",AsyncMock(return_value=[]))
     monkeypatch.setattr(graphs,"complete",AsyncMock(return_value='{"nodes":[]}'))
     assert client.post("/api/v1/graphs/generate",json={"question":"test"}).status_code==502
+
+def test_live_graph_repair(client, monkeypatch):
+    import json
+    from app.services.catalog import mock_graph
+    good = mock_graph("三省")
+    invalid = dict(good, diagramType="tree")
+    provider = AsyncMock(side_effect=[json.dumps(invalid), json.dumps(good)])
+    monkeypatch.setenv("AI_MODE", "live")
+    monkeypatch.setattr(graphs, "retrieve", AsyncMock(return_value=[]))
+    monkeypatch.setattr(graphs, "complete", provider)
+    result = client.post("/api/v1/graphs/generate", json={"question":"三省"})
+    assert result.status_code == 200
+    assert result.json()["mode"] == "live"
+    correction = json.loads(provider.await_args.args[1])["correction"]
+    assert correction[0]["field"] == ["diagramType"]
