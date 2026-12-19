@@ -68,16 +68,19 @@ function expand() {
     hidden.value = [];
   });
 }
+watch(question, () => { answer.value = ""; });
 function ask() {
+  const asked = question.value;
+  const targetId = selected.value;
+  const graphId = r.value.id;
   run(async () => {
     await lib.save();
-    answer.value = (
+    const response = (
       await api<{ answer: string }>("graphs/explain", "POST", {
-        graphId: r.value.id,
-        targetId: selected.value,
-        question: question.value,
+        graphId, targetId, question: asked,
       })
     ).answer;
+    if (question.value === asked && selected.value === targetId && r.value.id === graphId) answer.value = response;
   });
 }
 const related = computed(() =>

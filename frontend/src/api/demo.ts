@@ -26,7 +26,8 @@ export function demo(path:string, method:string, body:RequestData={}) {
   if(path==='graphs/explain'){
     const edge=graph.edges.find(e=>e.id===body.targetId)
     const name=(id:string)=>graph.nodes.find(n=>n.id===id)?.label
-    const detail=node?.description??(edge?[name(edge.source),edge.label,name(edge.target)].join(' → '):'')
+    const mentioned=graph.nodes.filter(n=>body.question?.toLowerCase().includes(n.label.toLowerCase()))
+    const detail=mentioned.length ? mentioned.map(n=>n.label+'：'+n.description).join('\n') : node?.description??(edge?[name(edge.source),edge.label,name(edge.target)].join(' → '):'')
     return {mode:'mock',answer:body.question?'Mock · '+body.question+'\n'+detail:detail}
   }
   if(path==='graphs/expand'&&node?.expandable){

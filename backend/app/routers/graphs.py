@@ -88,8 +88,11 @@ async def explain(t:Target,db=Depends(session)):
     item=target([*g.nodes,*g.edges],t.targetId)
     if r.mode=="mock":
         answer=item.description if isinstance(item,Node) else f"{target(g.nodes,item.source).label} → {item.label} → {target(g.nodes,item.target).label}"
+        mentioned=[n for n in g.nodes if n.label.casefold() in t.question.casefold()]
+        if mentioned:
+            answer="\n".join(f"{n.label}：{n.description}" for n in mentioned)
         if t.question:answer=f"Mock · {t.question}\n{answer}"
-    else: answer=await complete("Explain the selected item and answer the question using the graph. Indicate uncertainty. Do not invent sources.",g.model_dump_json()+t.model_dump_json())
+    else: answer=await complete("Answer the user's actual question in its language. When it names another entity, prioritize that entity. Use the selected item as context for implicit references. Indicate uncertainty. Do not invent sources.",g.model_dump_json()+t.model_dump_json())
     return {"answer":answer,"mode":r.mode}
 
 @api.post("/graphs/expand")
