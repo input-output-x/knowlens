@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: knowlens-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: AI_MODE
+        value: live
+      - key: AI_BASE_URL
+        value: https://api.deepseek.com
+      - key: AI_MODEL
+        value: deepseek-flash
+      - key: PUBLIC_ORIGIN
+        value: https://input-output-x.github.io
+      - key: AI_API_KEY
+        sync: false

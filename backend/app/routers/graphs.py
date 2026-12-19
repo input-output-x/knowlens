@@ -4,7 +4,7 @@ from uuid import uuid4
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel,Field,ValidationError
 from sqlalchemy import select
-from app.models.db import Record, session
+from app.models.db import Record, Owner, session
 from app.schemas.graph import Graph,Node,Edge
 from app.providers.model import complete,retrieve
 from app.prompts import GRAPH_TASK
@@ -23,6 +23,9 @@ class Update(BaseModel):
     category:str=Field(default="",max_length=100)
 
 def record(db,id):
+    if "visitor" in db.info:
+        owner=db.get(Owner,id)
+        if owner is None or owner.visitor!=db.info["visitor"]: raise HTTPException(404,"Graph not found")
     row=db.get(Record,id)
     if not row: raise HTTPException(404,"Graph not found")
     return row
@@ -41,18 +44,21 @@ async def generate(q:Query,db=Depends(session)):
         docs=await retrieve(q.question)
         raw=await complete(GRAPH_TASK+json.dumps(Graph.model_json_schema()),json.dumps({"question":q.question,"documents":docs},ensure_ascii=False))
         try:
-            data=json.loads(raw)
+            data=json.loads(raw.strip().removeprefix("```json").removesuffix("```").strip())
             data.update(sources=docs,verificationStatus="unverified")
             graph=Graph.model_validate(data)
         except (ValueError,AttributeError): raise HTTPException(502,"Invalid model graph")
     else: raise HTTPException(503,"Invalid AI_MODE")
     row=Record(id=str(uuid4()),question=q.question,mode=mode,created=datetime.now(timezone.utc).isoformat(),graph=graph.model_dump(mode="json"))
+    if "visitor" in db.info: db.add(Owner(id=row.id,visitor=db.info["visitor"]))
     db.add(row);db.commit()
     return output(row)
 
 @api.get("/graphs")
 def history(db=Depends(session)):
-    return [output(r) for r in db.scalars(select(Record).order_by(Record.created.desc()))]
+    query=select(Record)
+    if "visitor" in db.info: query=query.join(Owner,Owner.id==Record.id).where(Owner.visitor==db.info["visitor"])
+    return [output(r) for r in db.scalars(query.order_by(Record.created.desc()))]
 
 @api.get("/graphs/{id}")
 def get(id:str,db=Depends(session)): return output(record(db,id))
@@ -66,7 +72,10 @@ def save(id:str,u:Update,db=Depends(session)):
 
 @api.delete("/graphs/{id}",status_code=204)
 def delete(id:str,db=Depends(session)):
-    db.delete(record(db,id));db.commit()
+    db.delete(record(db,id))
+    owner=db.get(Owner,id)
+    if owner: db.delete(owner)
+    db.commit()
 
 def target(items,id):
     for i in items:
