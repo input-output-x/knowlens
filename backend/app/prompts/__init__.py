@@ -1,0 +1,1 @@
+GRAPH_TASK="Identify scope and intent. Choose hierarchy, relation or timeline. Respond in the user's language. Return only JSON matching this schema. Source IDs may refer exclusively to supplied retrieved documents. Use unverified status. Preserve uncertainty and chronological ordering."

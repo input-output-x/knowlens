@@ -1,0 +1,33 @@
+import { test, expect } from "@playwright/test";
+test("generate, explore, explain, save and reopen", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /历史 唐代三省六部制/ }).click();
+  const nodes = page.locator(".vue-flow__node");
+  await expect(nodes).toHaveCount(10);
+  await nodes.filter({ hasText: "中书省" }).click();
+  await expect(page.locator(".detail h2")).toHaveText("中书省");
+  await page.getByPlaceholder("想了解什么？").fill("负责什么？");
+  await page.getByRole("button", { name: "获取解释" }).click();
+  await expect(page.locator(".detail")).toContainText("Mock · 负责什么？");
+  await page.getByRole("button", { name: "展开节点" }).click();
+  await expect(nodes).toHaveCount(11);
+  await page.getByLabel("编辑名称").fill("中书省（已编辑）");
+  await page.getByRole("button", { name: "保存", exact: true }).click();
+  await expect(page.getByRole("status")).toHaveText("已保存");
+  await page.getByRole("button", { name: "个人知识库" }).click();
+  await page.locator(".entry button").first().click();
+  await expect(nodes.filter({ hasText: "中书省（已编辑）" })).toHaveCount(1);
+});
+test("mobile timeline, inspector and theme", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: /政治制度 皇权与相权/ }).click();
+  await page.locator(".vue-flow__node").first().click();
+  await expect(page.locator(".detail.opened")).toBeVisible();
+  await page.locator(".detail .close").click();
+  await page.getByLabel("Toggle theme").click();
+  await expect(page.locator("html")).toHaveClass("dark");
+  await page.getByLabel("Menu", { exact: true }).click();
+  await page.getByRole("button", { name: "个人知识库" }).click();
+  await expect(page.getByRole("heading", { name: "个人知识库" })).toBeVisible();
+});
